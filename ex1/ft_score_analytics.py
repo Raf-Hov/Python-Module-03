@@ -21,8 +21,11 @@ def ft_score_analytics() -> None:
     try:
         if not arr:
             raise ArgErrors(raised)
-        res = [try_parse(x) for x in arr]
-        new_list = [x for x in res if x is not None]
+        new_list: list = []
+        for x in arr:
+            parsed = try_parse(x)
+            if parsed is not None:
+                new_list.append(parsed)
         if not new_list:
             raise ArgErrors(raised)
     except ArgErrors as e:
